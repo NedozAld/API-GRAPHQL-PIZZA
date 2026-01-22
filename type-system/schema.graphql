@@ -1,0 +1,61 @@
+
+type Query {
+    Pizzas(id: Int): [Pizza]
+    Ingredientes(id: Int): [Ingrediente]
+    PizzaIngredientes(piz_id: Int, ing_id: Int): [PizzaIngrediente]
+    
+}
+
+
+type Pizza {
+    piz_id: ID!
+    piz_name: String!
+    piz_description: String
+    piz_state: Boolean!
+    ingredientes: [Ingrediente]
+    cantidad_ingredientes: Int
+    total_calorias: Float
+}
+
+type Ingrediente {
+    ing_id: ID!
+    ing_name: String!
+    ing_calories: Float
+    ing_state: Boolean!
+    pi_quantity: Float
+}
+
+type PizzaIngrediente {
+    piz_id: ID!
+    ing_id: ID!
+    pi_quantity: Float!
+}
+
+input inputPizza{
+    piz_name: String!
+    piz_description: String
+    piz_state: Boolean!
+}
+input inputIngrediente{
+    ing_name: String!
+    ing_calories: Float
+    ing_state: Boolean!
+}
+input inputPizzaIngrediente{
+    piz_id: ID!
+    ing_id: ID!
+    pi_quantity: Float!
+}
+type Mutation {
+    createPizza(input: inputPizza): Pizza
+    updatePizza(id: Int!, input: inputPizza): Pizza
+    deletePizza(id: Int!): String
+
+    createIngrediente(input: inputIngrediente): Ingrediente
+    updateIngrediente(id: Int!, input: inputIngrediente): Ingrediente
+    deleteIngrediente(id: Int!): String
+
+    createPizzaIngrediente(input: inputPizzaIngrediente): PizzaIngrediente
+    updatePizzaIngrediente(piz_id: Int!, ing_id: Int!, pi_quantity: Float!): PizzaIngrediente
+    deletePizzaIngrediente(piz_id: Int!, ing_id: Int!): String
+}
